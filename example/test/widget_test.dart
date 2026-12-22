@@ -1,29 +1,27 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:example/main.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
+  testWidgets('date field opens Imperial Persian calendar', (
+    WidgetTester tester,
+  ) async {
     await tester.pumpWidget(const ImperialPersianDateExampleApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.text('انتخاب تاریخ شاهنشاهی'), findsNothing);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    await tester.tap(find.widgetWithIcon(IconButton, Icons.calendar_month));
+    await tester.pumpAndSettle();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.text('انتخاب تاریخ شاهنشاهی'), findsOneWidget);
+
+    await tester.tap(find.text('15'));
+    await tester.tap(find.text('تأیید'));
+    await tester.pumpAndSettle();
+
+    final textField = tester.widget<TextField>(find.byType(TextField));
+    final controllerText = textField.controller?.text ?? '';
+    expect(controllerText, matches(RegExp(r'^\d{4}/\d{2}/\d{2}$')));
+    expect(controllerText.split('/')[2], '15');
   });
 }

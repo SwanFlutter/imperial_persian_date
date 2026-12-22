@@ -75,5 +75,5 @@ const List<int> monthDaysLeap = [
   30,
   30,
   30,
-  30
+  30,
 ];

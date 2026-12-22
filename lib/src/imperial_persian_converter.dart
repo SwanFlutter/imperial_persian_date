@@ -22,7 +22,7 @@ class ImperialPersianConverter {
     30,
     31,
     30,
-    31
+    31,
   ];
   static const List<int> _jDaysInMonth = [
     31,
@@ -36,7 +36,7 @@ class ImperialPersianConverter {
     30,
     30,
     30,
-    29
+    29,
   ];
 
   // ---------------------------------------------------------------------------
@@ -163,8 +163,14 @@ class ImperialPersianConverter {
   }
 
   /// Converts an Imperial Persian date to a Gregorian [DateTime].
-  static DateTime imperialToGregorian(int iy, int im, int id,
-      {int hour = 0, int minute = 0, int second = 0}) {
+  static DateTime imperialToGregorian(
+    int iy,
+    int im,
+    int id, {
+    int hour = 0,
+    int minute = 0,
+    int second = 0,
+  }) {
     final shamsi = imperialToShamsi(iy, im, id);
     final greg = shamsiToGregorian(shamsi[0], shamsi[1], shamsi[2]);
     return DateTime(greg[0], greg[1], greg[2], hour, minute, second);
@@ -186,8 +192,9 @@ class ImperialPersianConverter {
   static bool isShamsiLeapYear(int year) {
     // Algorithmic leap-year test for the Shamsi calendar.
     final List<int> leapRemainders = [1, 5, 9, 13, 17, 22, 26, 30];
-    return leapRemainders
-        .contains(((year - 474) % 2820 + 474 + 38) * 682 % 2816);
+    return leapRemainders.contains(
+      ((year - 474) % 2820 + 474 + 38) * 682 % 2816,
+    );
   }
 
   /// Returns [true] if the given Imperial Persian [year] is a leap year.

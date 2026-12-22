@@ -1,6 +1,8 @@
 import 'package:imperial_persian_date/imperial_persian_date.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'imperial_persian_date_picker.dart';
+
 void main() {
   runApp(const ImperialPersianDateExampleApp());
 }
@@ -52,16 +54,14 @@ class _HomePageState extends State<HomePage> {
   }
 
   Future<void> _pickDate(BuildContext context) async {
-    final DateTime? picked = await showDatePicker(
+    final picked = await showImperialPersianDatePicker(
       context: context,
-      initialDate: DateTime.now(),
-      firstDate: DateTime(1900),
-      lastDate: DateTime(2100),
+      initialDate: _selectedImperialDate ?? _today,
     );
     if (picked != null) {
       setState(() {
-        _selectedImperialDate = ImperialPersianDate.fromGregorian(picked);
-        _dateController.text = _selectedImperialDate!.format('YYYY/MM/DD');
+        _selectedImperialDate = picked;
+        _dateController.text = picked.format('YYYY/MM/DD');
       });
     }
   }

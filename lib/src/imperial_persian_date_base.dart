@@ -436,7 +436,7 @@ class ImperialPersianDate implements Comparable<ImperialPersianDate> {
       2324,
       2394,
       2456,
-      3178
+      3178,
     ];
 
     int jp = breaks[0];
@@ -514,7 +514,7 @@ class ImperialPersianDate implements Comparable<ImperialPersianDate> {
       2324,
       2394,
       2456,
-      3178
+      3178,
     ];
 
     int jp = breaks[0];
@@ -577,7 +577,7 @@ class ImperialPersianDate implements Comparable<ImperialPersianDate> {
       2324,
       2394,
       2456,
-      3178
+      3178,
     ];
 
     int jp = breaks[0];
