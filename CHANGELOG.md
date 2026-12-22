@@ -1,4 +1,10 @@
 
+## 1.0.0
+
+* Initial stable release of Imperial Persian Date
+
+---
+
 ## 0.0.3
 
 * Fix `ImperialPersianDate.now()` returning wrong date on devices with non-Iran timezone
